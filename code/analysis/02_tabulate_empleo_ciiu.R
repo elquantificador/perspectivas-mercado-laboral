@@ -3,10 +3,13 @@
 # Preliminares --------------------------------------------------------------------------------------------
 
 # Cargar librerias - usar setup centralizado
-source("code/setup.R")
+source("code/functions/load_packages.R")
 
-# Lee la base que guarda code/analisis_reess.R (corre ese script primero)
-ress_raw <- readRDS("data/ress_raw.rds")
+# Lee la base que guarda code/cleaning/00_download_reess.R
+ress_raw <- readRDS("data/intermediate/ress_raw.rds")
+
+# Las tablas se escriben en outputs/tables/
+dir.create("outputs/tables", recursive = TRUE, showWarnings = FALSE)
 
 # Análisis ------------------------------------------------------------------------------------------------
 
@@ -49,7 +52,7 @@ df_ciiu <-
 
 # Exportar df_ciiu a Excel
 
-write.xlsx(df_ciiu, "df_ciiu.xlsx")
+write.xlsx(df_ciiu, "outputs/tables/df_ciiu.xlsx")
 
 # Base para la evolucion de la tasa de empleo formal por sector-----
 
@@ -61,7 +64,7 @@ df_empleo_1 <-
 
 # Exportar df_empleo_1 a Excel
 
-write.xlsx(df_empleo_1, "df_empleo_1.xlsx")
+write.xlsx(df_empleo_1, "outputs/tables/df_empleo_1.xlsx")
 
 # agrupando la base por actividad productiva -----
 
@@ -78,7 +81,7 @@ df_ciiugr <-
 
 # Exportar df_ciiugr a Excel
 
-write.xlsx(df_ciiugr, "df_ciiugr.xlsx")
+write.xlsx(df_ciiugr, "outputs/tables/df_ciiugr.xlsx")
 
 # Base para la evolucion de la tasa de empleo formal por los cinco ciiu mas grandes-----
 
@@ -95,7 +98,7 @@ df_empleo_ciiu <-
 
 # Exportar df_ciiugr a Excel
 
-write.xlsx(df_empleo_ciiu, "df_empleo_ciiu.xlsx")
+write.xlsx(df_empleo_ciiu, "outputs/tables/df_empleo_ciiu.xlsx")
 
 # Especificar los nombres de los archivos de salida y los data frames
 
@@ -114,6 +117,6 @@ for (i in 1:length(nombres_archivos)) {
 }
 
 # Guarda el archivo Excel
-saveWorkbook(wb, "archivo_combinado.xlsx", overwrite = TRUE)
+saveWorkbook(wb, "outputs/tables/archivo_combinado.xlsx", overwrite = TRUE)
 
 

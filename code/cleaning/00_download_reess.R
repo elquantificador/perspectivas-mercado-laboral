@@ -6,8 +6,8 @@
 
 # Descargar ---------------------------------------------------------------
 
-# data/ no viene en el repositorio (git la ignora), así que se crea aquí
-dir.create('data', recursive = TRUE, showWarnings = FALSE)
+# data/raw/ no viene en el repositorio (git la ignora), así que se crea aquí
+dir.create('data/raw', recursive = TRUE, showWarnings = FALSE)
 
 # Configuración de datos a descargar
 # Para agregar nuevos períodos, actualizar estas variables:
@@ -20,9 +20,11 @@ download_months <- list(
   "2023" = 1:3    # Primeros 3 meses de 2023
 )
 
-# URLs base para la descarga
-base_url <- 'https://media.githubusercontent.com/media/laboratoriolide/datos-reess/main/data/'
-dest_dir <- 'data/'
+# URLs base para la descarga. La carpeta data/ se borró de la rama main de
+# laboratoriolide/datos-reess, así que se descarga del último commit que la
+# contiene (648e223, "agregar nuevos datos 2023").
+base_url <- 'https://media.githubusercontent.com/media/laboratoriolide/datos-reess/648e2232237133430a83a0106cc6db66131a3f9e/data/'
+dest_dir <- 'data/raw/'
 
 # Generar URLs y archivos de destino dinámicamente
 # Esta función crea las listas de URLs y archivos de destino basándose en la configuración
@@ -64,7 +66,10 @@ for (year in download_years) {
 }
 cat("- Total de archivos:", length(github_urls), "\n\n")
 
-# Descargar todos
+# Descargar todos. Cada archivo pesa unos 370 MB: el tiempo de espera por
+# defecto de R (60 segundos) corta la descarga a medias.
+
+options(timeout = 3600)
 
 for (i in seq_along(github_urls)) {
   download.file(url = github_urls[i], 
@@ -78,14 +83,23 @@ for (i in seq_along(github_urls)) {
 # Lista de todos los archivos del 2022 al 23
 
 list_csv_files <-
-  list.files(path = 'data/',
+  list.files(path = 'data/raw/',
              full.names = T,
              pattern = '*.csv')
 
 # Leer todos los archivos
 
+# Solo se leen las columnas que usan los scripts de análisis: las 15 bases
+# completas (unos 45 millones de filas y 28 columnas) no caben en memoria.
+
 ress_raw <-
   readr::read_csv(list_csv_files,
-                  id = 'file_name')
+                  id = 'file_name',
+                  col_select = c(ano, mes, provincia, edad, sueldo, dias,
+                                 empleo_total, ciiu4_1, empleo))
+
+# Se guarda la base unida para los scripts de code/analysis/
+dir.create('data/intermediate', recursive = TRUE, showWarnings = FALSE)
+saveRDS(ress_raw, 'data/intermediate/ress_raw.rds')
 
 

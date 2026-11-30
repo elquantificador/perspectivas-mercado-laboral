@@ -3,13 +3,13 @@
 # Preliminares --------------------------------------------------------------------------------------------
 
 # Cargar librerias - usar setup centralizado
-source("code/setup.R")
+source("code/functions/load_packages.R")
 
 # Cargando datos ------------------------------------------------------------------------------------------
 
-# Ejecutar script de descarga, revisar codigo para mas información
+# Lee la base unida que guarda code/cleaning/00_download_reess.R
 
-source("code/download_reess.R")
+ress_raw <- readRDS("data/intermediate/ress_raw.rds")
 
 # theme -----
 
@@ -250,34 +250,31 @@ graf_empleo <- ggplot(df_empleo, aes(fecha_1, empleo)) +
 
 # guardando los graficos-----
 
-# figures/ no viene en el repositorio, así que se crea antes de guardar
-dir.create("figures", recursive = TRUE, showWarnings = FALSE)
+# outputs/graphs/ puede no existir en una copia nueva, así que se crea
+dir.create("outputs/graphs", recursive = TRUE, showWarnings = FALSE)
 
-# Se guarda la base para que code/tablas_ress.R pueda correr por separado
-saveRDS(ress_raw, "data/ress_raw.rds")
-
-ggsave("figures/grafico_median.png", 
+ggsave("outputs/graphs/grafico_median.png", 
        plot = graf_median,
        device = "png",
        width = 12,
        height = 8,
        dpi = 1200)
 
-ggsave("figures/grafico_median_p.png", 
+ggsave("outputs/graphs/grafico_median_p.png", 
        plot = graf_median_p,
        device = "png",
        width = 12,
        height = 8,
        dpi = 1200)
 
-ggsave("figures/grafico_ciiu.png", 
+ggsave("outputs/graphs/grafico_ciiu.png", 
        plot = graf_median_ciiu,
        device = "png",
        width = 12,
        height = 8,
        dpi = 1200)
 
-ggsave("figures/grafico_empleo_tot.png", 
+ggsave("outputs/graphs/grafico_empleo_tot.png", 
        plot = graf_empleo,
        device = "png",
        width = 12,

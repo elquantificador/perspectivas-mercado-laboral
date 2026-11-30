@@ -6,9 +6,9 @@ repositorios.
 
 ## Identificación
 
-- **Título:** Perspectivas sobre el mercado laboral: ¿dónde están los mejores sueldos del país?
-- **Descripción del repositorio:** Articulo del Quantificador sobre las perspectivas sobre el mercado laboral entre el periodo 2022 y 2023.
-- **Autoría:** Sebastián Morales (en el sitio figura solo con ese nombre; no se encontró un segundo apellido).
+- **Título:** Perspectivas sobre el mercado laboral: ¿dónde están los mejores
+  sueldos del país?
+- **Autoría:** Sebastián Morales
 - **Fecha de publicación:** 2023-09-07
 - **Artículo publicado:** https://elquantificador.org/post/economia/2023-09-07-perspectivas-sobre-el-mercado-laboral/
 - **Categoría:** Economía
@@ -16,44 +16,88 @@ repositorios.
 
 ## Estado
 
-Publicado el 2023-09-07. Nota: el "README anterior" de este repositorio estaba copiado del artículo de protestas (repositorio `protestas-2022-07-16`) y no describe este artículo; esta ficha se redactó a partir del código de `code/`, de `report/articulo_1.Rmd` y del artículo publicado. El título que traía la ficha también era el de protestas y se corrigió.
+Publicado el 2023-09-07. El texto publicado está en `article/index.md` y su PDF
+en `pdf/articulos/2023-09-07-mercado-laboral.pdf`. En 2026 el repositorio se
+adaptó a la estructura de la plantilla y `Rscript MASTER.R` corre de punta a
+punta: descarga unos 5,5 GB, por lo que la corrida completa tarda cerca de una
+hora y necesita unos 6 GB de espacio libre.
+
+El README anterior de este repositorio estaba copiado del artículo de protestas
+(repositorio `protestas-2022-07-16`) y no describe este artículo; se conserva
+al final solo como registro.
+
+Cambios al adaptar el repositorio, sin tocar los cálculos:
+
+- La carpeta `data/` se borró de la rama `main` de
+  `laboratoriolide/datos-reess` (commit 77b0d24, "Delete data directory"), así
+  que `00_download_reess.R` descarga del último commit que la contiene
+  (648e223). Sin ese cambio la descarga devuelve 404.
+- `00_download_reess.R` lee solo las nueve columnas que usa el análisis
+  (`col_select`), porque las 15 bases completas (unos 45 millones de filas y
+  28 columnas) no caben en memoria, y sube el tiempo de espera de la descarga
+  a una hora. También guarda la base unida en `data/intermediate/ress_raw.rds`,
+  que antes guardaba el script de gráficos.
+- Las figuras van a `outputs/graphs/` y los Excel a `outputs/tables/`.
 
 ## Pregunta y alcance
 
-El artículo analiza la evolución del mercado laboral formal de Ecuador entre 2022 y 2023, con foco en provincias e industrias, para saber qué provincias e industrias aportan más empleos y tienen mejores salarios, y si hubo una mejora sustancial en salarios y puestos de trabajo en ese periodo. La cobertura es nacional (24 provincias) y la unidad de análisis es el registro de empleo en la seguridad social (empleo formal solamente), de enero de 2022 a marzo de 2023.
+El artículo analiza la evolución del mercado laboral formal de Ecuador entre
+2022 y 2023, con foco en provincias e industrias: qué provincias e industrias
+aportan más empleos y tienen mejores salarios, y si hubo una mejora sustancial
+en salarios y puestos de trabajo. La cobertura es nacional (24 provincias), el
+periodo va de enero de 2022 a marzo de 2023 y la unidad de análisis es el
+registro de empleo en la seguridad social, es decir, solo empleo formal con
+sueldo positivo. Los salarios se resumen con la mediana. El análisis es
+descriptivo y no cubre el empleo informal.
 
 ## Requisitos
 
-- R: no documentada en el repositorio.
-- Paquetes de R: openxlsx, patchwork, png, readxl, scales, tidyverse (incluye dplyr, forcats, ggplot2, lubridate, readr y stringr) y webp. `code/setup.R` los instala si faltan y los carga.
+- R 4.5.2 (versión con la que se verificó la corrida en 2026).
+- Paquetes de R: openxlsx, patchwork, png, purrr, readxl, scales, tidyverse
+  (incluye dplyr, forcats, ggplot2, lubridate, readr y stringr) y webp.
+- `code/functions/load_packages.R` es el `code/setup.R` original del autor:
+  instala con `install.packages()` los paquetes que falten y luego los carga.
+  Con los paquetes ya instalados solo los carga.
+- Las etiquetas de mes de los gráficos (`%b-%y`) salen en el idioma de la
+  sesión de R; las figuras publicadas están en inglés (`Jan-22`).
+- Sin pasos manuales.
 
 ## Fuentes de datos
 
 | Fuente | Institución | Periodo | Acceso | Script |
 |---|---|---|---|---|
-| Registro Estadístico de Empleo en la Seguridad Social (REESS), bases mensuales | Instituto Nacional de Estadística y Censos (INEC) | 2022-01 a 2022-12 y 2023-01 a 2023-03 | Descarga automática, de una copia mensual en el repositorio de GitHub `laboratoriolide/datos-reess` (`BDD_REESS_AAAA_M.csv`) | `code/download_reess.R` |
+| Registro Estadístico de Empleo en la Seguridad Social (REESS), bases mensuales | Instituto Nacional de Estadística y Censos (INEC) | 2022-01 a 2023-03 | Descarga automática de la copia de LIDE en GitHub (`laboratoriolide/datos-reess`, commit 648e223, Git LFS) | `code/cleaning/00_download_reess.R` |
 
-Fuente oficial: https://www.ecuadorencifras.gob.ec/registro-empleo-seguridad-social/. El script no descarga del portal del INEC sino de la copia de LIDE en GitHub (ruta `media.githubusercontent.com`); guarda cada mes en `data/REESS_AAAA_M.csv`.
+Fuente oficial: https://www.ecuadorencifras.gob.ec/registro-empleo-seguridad-social/.
+El script no descarga del portal del INEC sino de la copia de LIDE; guarda cada
+mes en `data/raw/REESS_AAAA_M.csv`. Si esa copia deja de estar disponible, baja
+las bases mensuales del portal del INEC y colócalas en `data/raw/` con esos
+nombres; el script de descarga lee todos los CSV de la carpeta.
 
 ## Salidas
 
-- `figures/grafico_empleo_tot.png`: evolución del número de empleos registrados en la seguridad social, 2022-2023.
-- `figures/grafico_median.png`: mediana del sueldo en el sector privado formal, 2022-2023.
-- `figures/grafico_median_p.png`: mediana del sueldo formal por provincia, marzo de 2023.
-- `figures/grafico_ciiu.png`: mediana del sueldo formal por industria (CIIU), marzo de 2023.
-- `data/ress_raw.rds`: base unida de los CSV mensuales, que `code/analisis_reess.R` guarda para `code/tablas_ress.R`.
-- `df_ciiu.xlsx`, `df_empleo_1.xlsx`, `df_ciiugr.xlsx`, `df_empleo_ciiu.xlsx` y `archivo_combinado.xlsx` (en la raíz): tablas de empleo por industria y por mes que escribe `code/tablas_ress.R`; el combinado reúne las cuatro hojas.
-- `report/articulo_1.Rmd` y `report/articulo_1.html`: texto del artículo; el Rmd carga las figuras desde `../figures/`.
+- `outputs/graphs/grafico_empleo_tot.png`: evolución del número de empleos
+  registrados en la seguridad social, 2022-2023.
+- `outputs/graphs/grafico_median.png`: mediana del sueldo en el sector privado
+  formal, 2022-2023.
+- `outputs/graphs/grafico_median_p.png`: mediana del sueldo formal en diez
+  provincias, marzo de 2023.
+- `outputs/graphs/grafico_ciiu.png`: mediana del sueldo formal por industria
+  (CIIU), marzo de 2023.
+- `outputs/tables/df_ciiu.xlsx`, `df_empleo_1.xlsx`, `df_ciiugr.xlsx`,
+  `df_empleo_ciiu.xlsx` y `archivo_combinado.xlsx`: empleo por industria y por
+  mes; el combinado reúne las cuatro tablas.
+- `data/intermediate/ress_raw.rds`: base unida de los 15 meses.
+- `outputs/tables/session_info.txt`: registro de la corrida.
 
-Los PNG, los Excel y el `.rds` no están versionados en el repositorio; se generan al ejecutar los scripts.
+Las cuatro figuras tienen los mismos nombres que las de `article/images/`.
+`MASTER.R` no las copia a `article/`.
 
-## Cómo replicar en este repositorio
+## Archivo
 
-Este repositorio no tiene `MASTER.R` ni una guía propia de replicación (el README anterior describía otro artículo). El directorio de trabajo es la raíz del repositorio (abre `repositorio_IESS.Rproj`).
-
-1. Corre `code/analisis_reess.R`. Ese script ejecuta `code/setup.R` (carga paquetes) y `code/download_reess.R` (crea `data/`, descarga los 15 CSV mensuales y los une en el objeto `ress_raw`), construye las cuatro figuras, crea `figures/` y las guarda ahí. También guarda la base unida en `data/ress_raw.rds`.
-2. Corre `code/tablas_ress.R`. Lee `data/ress_raw.rds`, así que puede correr en una sesión nueva, pero solo después del paso 1. Escribe los archivos Excel en la raíz.
-3. Para ver el artículo, abre `report/articulo_1.Rmd` y usa Knit. El Rmd carga las figuras desde `../figures/`, es decir, la carpeta `figures/` de la raíz.
+`documentation/archive/report/` guarda el texto original en R Markdown
+(`articulo_1.Rmd`, con su HTML, bibliografía y estilo de citas). Sus rutas
+apuntan a la antigua carpeta `figures/` y no se actualizaron.
 
 ## README anterior
 
