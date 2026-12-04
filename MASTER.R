@@ -15,7 +15,8 @@ library(purrr)
 pipeline_scripts <- c(
   "code/cleaning/00_download_reess.R",
   "code/analysis/01_plot_salarios_empleo.R",
-  "code/analysis/02_tabulate_empleo_ciiu.R"
+  "code/analysis/02_tabulate_empleo_ciiu.R",
+  "code/analysis/03_export_observable_json.R"
 )
 
 # 1. Run the pipeline ----

@@ -1,0 +1,96 @@
+{
+  "id": "mercado-laboral-2023-grafico3",
+  "kind": "horizontal-bar",
+  "config": {
+    "category": "province",
+    "value": "median_wage",
+    "series": "series",
+    "label": "label",
+    "label_offset": 8,
+    "palette": {
+      "Mediana del sueldo": "#FFAC8E"
+    },
+    "hide_legend": true,
+    "category_order": ["Z.Chinchipe", "Napo", "Morona Santiago", "Sucumbíos", "Orellana", "Pichincha", "Azuay", "Guayas", "Manabí", "El Oro"],
+    "margin_left": 140,
+    "x_label": "Mediana del sueldo",
+    "x_domain": [0, 800],
+    "tip_fields": [
+      {
+        "field": "province",
+        "label": "Provincia"
+      },
+      {
+        "field": "label",
+        "label": "Mediana del sueldo"
+      }
+    ],
+    "heading": {
+      "title": "Mediana del sueldo en el sector formal por provincia marzo 2023"
+    },
+    "source_note": "Nota: En la realización de este grafico se tomó en cuenta las cinco provincias mas grandes del Ecuador y otras cinco provincias amazónicas para el análisis de las diferencias entre salarios medianos. Fuente: Instituto Nacional de Estadística y Censos (INEC), www.ecuadorencifras.gob.ec"
+  },
+  "source_script": "code/analysis/03_export_observable_json.R",
+  "data": [
+    {
+      "province": "Z.Chinchipe",
+      "median_wage": 733,
+      "series": "Mediana del sueldo",
+      "label": "733"
+    },
+    {
+      "province": "Napo",
+      "median_wage": 675,
+      "series": "Mediana del sueldo",
+      "label": "675"
+    },
+    {
+      "province": "Morona Santiago",
+      "median_wage": 675,
+      "series": "Mediana del sueldo",
+      "label": "675"
+    },
+    {
+      "province": "Sucumbíos",
+      "median_wage": 658.505,
+      "series": "Mediana del sueldo",
+      "label": "658,5"
+    },
+    {
+      "province": "Orellana",
+      "median_wage": 653.83,
+      "series": "Mediana del sueldo",
+      "label": "653,83"
+    },
+    {
+      "province": "Pichincha",
+      "median_wage": 600,
+      "series": "Mediana del sueldo",
+      "label": "600"
+    },
+    {
+      "province": "Azuay",
+      "median_wage": 585.94,
+      "series": "Mediana del sueldo",
+      "label": "585,94"
+    },
+    {
+      "province": "Guayas",
+      "median_wage": 559.49,
+      "series": "Mediana del sueldo",
+      "label": "559,49"
+    },
+    {
+      "province": "Manabí",
+      "median_wage": 551.67,
+      "series": "Mediana del sueldo",
+      "label": "551,67"
+    },
+    {
+      "province": "El Oro",
+      "median_wage": 483.88,
+      "series": "Mediana del sueldo",
+      "label": "483,88"
+    }
+  ]
+}

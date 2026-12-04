@@ -1,0 +1,97 @@
+{
+  "id": "mercado-laboral-2023-grafico1",
+  "kind": "line",
+  "config": {
+    "x": "month",
+    "y": "jobs",
+    "series": "series",
+    "palette": {
+      "Empleos registrados": "#647A8F"
+    },
+    "show_points": true,
+    "y_domain": [2680000, 2820000],
+    "y_ticks": [2680000, 2700000, 2720000, 2740000, 2760000, 2780000, 2800000, 2820000],
+    "heading": {
+      "title": "Evolución del número de empleos registrados en la seguridad social 2022-2023"
+    },
+    "source_note": "Nota: Fuente: Instituto Nacional de Estadística y Censos (INEC), www.ecuadorencifras.gob.ec"
+  },
+  "source_script": "code/analysis/03_export_observable_json.R",
+  "data": [
+    {
+      "month": "2022-01-01",
+      "jobs": 2689665,
+      "series": "Empleos registrados"
+    },
+    {
+      "month": "2022-02-01",
+      "jobs": 2697321,
+      "series": "Empleos registrados"
+    },
+    {
+      "month": "2022-03-01",
+      "jobs": 2711757,
+      "series": "Empleos registrados"
+    },
+    {
+      "month": "2022-04-01",
+      "jobs": 2719111,
+      "series": "Empleos registrados"
+    },
+    {
+      "month": "2022-05-01",
+      "jobs": 2735762,
+      "series": "Empleos registrados"
+    },
+    {
+      "month": "2022-06-01",
+      "jobs": 2744305,
+      "series": "Empleos registrados"
+    },
+    {
+      "month": "2022-07-01",
+      "jobs": 2754691,
+      "series": "Empleos registrados"
+    },
+    {
+      "month": "2022-08-01",
+      "jobs": 2771392,
+      "series": "Empleos registrados"
+    },
+    {
+      "month": "2022-09-01",
+      "jobs": 2787612,
+      "series": "Empleos registrados"
+    },
+    {
+      "month": "2022-10-01",
+      "jobs": 2801134,
+      "series": "Empleos registrados"
+    },
+    {
+      "month": "2022-11-01",
+      "jobs": 2811397,
+      "series": "Empleos registrados"
+    },
+    {
+      "month": "2022-12-01",
+      "jobs": 2806988,
+      "series": "Empleos registrados"
+    },
+    {
+      "month": "2023-01-01",
+      "jobs": 2796500,
+      "series": "Empleos registrados"
+    },
+    {
+      "month": "2023-02-01",
+      "jobs": 2788316,
+      "series": "Empleos registrados"
+    },
+    {
+      "month": "2023-03-01",
+      "jobs": 2795581,
+      "series": "Empleos registrados"
+    }
+  ]
+}
