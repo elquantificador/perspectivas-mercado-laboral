@@ -1,0 +1,99 @@
+{
+  "id": "mercado-laboral-2023-grafico2",
+  "kind": "line",
+  "config": {
+    "x": "month",
+    "y": "median_wage",
+    "series": "series",
+    "palette": {
+      "Mediana del sueldo": "#647A8F"
+    },
+    "show_points": true,
+    "value_format": "currency_cents",
+    "y_format": "number",
+    "y_domain": [460, 505],
+    "y_ticks": [460, 470, 480, 490, 500],
+    "heading": {
+      "title": "Mediana del sueldo en el sector privado-formal Ecuador 2022-2023"
+    },
+    "source_note": "Nota: se usó la mediana del salario para la realización de este gráfico, al ser un mejor indicador que el salario promedio para observar los cambios en los salarios, a causa de que la mediana se ve menos afectada por valores atípicos o valores extremos que sí pueden distorsionar en mayor medida al promedio. La mediana del sueldo indica cual es el valor del salario que se encuentra en el medio de todo el conjunto de datos, de modo que la mitad de los trabajadores del sector formal ganan más que la mediana del sueldo, mientras que la otra mitad gana menos. Fuente: Instituto Nacional de Estadística y Censos (INEC), www.ecuadorencifras.gob.ec"
+  },
+  "source_script": "code/analysis/03_export_observable_json.R",
+  "data": [
+    {
+      "month": "2022-01-01",
+      "median_wage": 463.67,
+      "series": "Mediana del sueldo"
+    },
+    {
+      "month": "2022-02-01",
+      "median_wage": 465.38,
+      "series": "Mediana del sueldo"
+    },
+    {
+      "month": "2022-03-01",
+      "median_wage": 471.8,
+      "series": "Mediana del sueldo"
+    },
+    {
+      "month": "2022-04-01",
+      "median_wage": 474.47,
+      "series": "Mediana del sueldo"
+    },
+    {
+      "month": "2022-05-01",
+      "median_wage": 477.89,
+      "series": "Mediana del sueldo"
+    },
+    {
+      "month": "2022-06-01",
+      "median_wage": 465.55,
+      "series": "Mediana del sueldo"
+    },
+    {
+      "month": "2022-07-01",
+      "median_wage": 464.73,
+      "series": "Mediana del sueldo"
+    },
+    {
+      "month": "2022-08-01",
+      "median_wage": 476.51,
+      "series": "Mediana del sueldo"
+    },
+    {
+      "month": "2022-09-01",
+      "median_wage": 471,
+      "series": "Mediana del sueldo"
+    },
+    {
+      "month": "2022-10-01",
+      "median_wage": 479.48,
+      "series": "Mediana del sueldo"
+    },
+    {
+      "month": "2022-11-01",
+      "median_wage": 486.9,
+      "series": "Mediana del sueldo"
+    },
+    {
+      "month": "2022-12-01",
+      "median_wage": 482.98,
+      "series": "Mediana del sueldo"
+    },
+    {
+      "month": "2023-01-01",
+      "median_wage": 500,
+      "series": "Mediana del sueldo"
+    },
+    {
+      "month": "2023-02-01",
+      "median_wage": 500,
+      "series": "Mediana del sueldo"
+    },
+    {
+      "month": "2023-03-01",
+      "median_wage": 500,
+      "series": "Mediana del sueldo"
+    }
+  ]
+}
